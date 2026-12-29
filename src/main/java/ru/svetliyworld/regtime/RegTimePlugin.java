@@ -4,8 +4,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
-import java.util.Map;
-import java.util.UUID;
 
 public final class RegTimePlugin extends JavaPlugin {
     private RegTimeExpansion expansion;
@@ -32,7 +30,7 @@ public final class RegTimePlugin extends JavaPlugin {
             return;
         }
 
-        getLogger().info("Загружен. Плейсхолдер: %regtime_time%");
+        getLogger().info("Загружен. Плейсхолдеры: %regtime_time% и %regtime_tokens%");
     }
 
     @Override
