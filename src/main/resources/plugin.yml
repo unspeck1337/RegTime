@@ -1,7 +1,7 @@
 name: RegTime
-version: 1.0.0
+version: 1.1.0
 main: ru.svetliyworld.regtime.RegTimePlugin
 api-version: '1.21'
-depend: [PlaceholderAPI]
+depend: [PlaceholderAPI, Skript]
 author: SvetliyWorld
-description: Displays time since LibreLogin account registration.
+description: Displays registration time and player token balance.
