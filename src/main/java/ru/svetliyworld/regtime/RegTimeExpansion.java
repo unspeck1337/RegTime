@@ -1,5 +1,6 @@
 package ru.svetliyworld.regtime;
 
+import ch.njol.skript.variables.Variables;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -38,7 +39,7 @@ public final class RegTimeExpansion extends PlaceholderExpansion {
 
     @Override
     public String getVersion() {
-        return "1.0.0";
+        return "1.1.0";
     }
 
     @Override
@@ -60,20 +61,42 @@ public final class RegTimeExpansion extends PlaceholderExpansion {
 
     @Override
     public String onRequest(OfflinePlayer player, String params) {
-        if (player == null || !"time".equalsIgnoreCase(params)) {
+        if (player == null) {
             return null;
         }
 
-        Long joined = joinedTimes.get(player.getUniqueId());
-        if (joined == null) {
-            return "—";
+        if ("time".equalsIgnoreCase(params)) {
+            Long joined = joinedTimes.get(player.getUniqueId());
+            if (joined == null) {
+                return "—";
+            }
+
+            long elapsedMillis = Math.max(0L, System.currentTimeMillis() - joined);
+            long totalMinutes = elapsedMillis / 60_000L;
+            long hours = totalMinutes / 60L;
+            long minutes = totalMinutes % 60L;
+            return hours + " ч. " + minutes + " мин.";
         }
 
-        long elapsedMillis = Math.max(0L, System.currentTimeMillis() - joined);
-        long totalMinutes = elapsedMillis / 60_000L;
-        long hours = totalMinutes / 60L;
-        long minutes = totalMinutes % 60L;
-        return hours + " ч. " + minutes + " мин.";
+        if ("tokens".equalsIgnoreCase(params)) {
+            if (Bukkit.getPluginManager().getPlugin("Skript") == null) {
+                return "0";
+            }
+
+            Object balance = Variables.getVariable(
+                    "tokens.balance::" + player.getUniqueId(),
+                    null,
+                    false
+            );
+
+            if (balance instanceof Number) {
+                return String.valueOf(((Number) balance).longValue());
+            }
+
+            return "0";
+        }
+
+        return null;
     }
 
     private void reloadCache() {
