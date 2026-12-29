@@ -1,7 +1,0 @@
-name: RegTime
-version: 1.0.0
-main: ru.svetliyworld.regtime.RegTimePlugin
-api-version: '1.21'
-depend: [PlaceholderAPI]
-author: SvetliyWorld
-description: Displays time since LibreLogin account registration.
